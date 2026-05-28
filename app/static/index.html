@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LocateAnything Camera Test</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="viewer" aria-label="Camera preview">
+        <video id="video" autoplay playsinline muted></video>
+        <img id="remoteFrame" alt="Session frame" hidden>
+        <canvas id="overlay"></canvas>
+        <div id="placeholder" class="placeholder">Kamera neni spustena</div>
+      </section>
+
+      <aside class="panel" aria-label="Controls">
+        <div class="brand">
+          <div>
+            <p class="eyebrow">LocateAnything camera test</p>
+            <h1>LocateAnything</h1>
+            <p class="script">visual grounding lab</p>
+          </div>
+          <span id="status" class="status">pripraveno</span>
+        </div>
+
+        <label>
+          Prompt
+          <textarea id="prompt" rows="4">person</textarea>
+        </label>
+
+        <label>
+          Uloha
+          <select id="task">
+            <option value="ground_multi">Najit vsechny instance popisu</option>
+            <option value="ground_single">Najit jednu instanci popisu</option>
+            <option value="detect">Detekce kategorii oddelenych carkou</option>
+            <option value="point">Ukazat na popis</option>
+            <option value="text_all">Detekovat vsechen text</option>
+            <option value="text">Najit konkretni text</option>
+            <option value="gui_box">GUI prvek jako box</option>
+            <option value="gui_point">GUI prvek jako bod</option>
+            <option value="custom">Vlastni prompt</option>
+          </select>
+        </label>
+
+        <div class="grid">
+          <label>
+            Kamera
+            <select id="cameraSize">
+              <option value="640x360">640 x 360</option>
+              <option value="960x540">960 x 540</option>
+              <option value="1280x720" selected>1280 x 720</option>
+              <option value="1920x1080">1920 x 1080</option>
+            </select>
+          </label>
+          <label>
+            FPS kamery
+            <select id="cameraFps">
+              <option value="5">5 fps</option>
+              <option value="10" selected>10 fps</option>
+              <option value="15">15 fps</option>
+              <option value="30">30 fps</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="grid">
+          <label>
+            Vstup modelu
+            <select id="maxEdge">
+              <option value="640">640 px</option>
+              <option value="960" selected>960 px</option>
+              <option value="1280">1280 px</option>
+              <option value="1600">1600 px</option>
+            </select>
+          </label>
+          <label>
+            Auto inference
+            <select id="autoInterval">
+              <option value="0" selected>Manual</option>
+              <option value="1000">1 s</option>
+              <option value="2000">2 s</option>
+              <option value="5000">5 s</option>
+              <option value="10000">10 s</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="grid">
+          <label>
+            Rezim
+            <select id="generationMode">
+              <option value="hybrid">hybrid</option>
+              <option value="fast">fast</option>
+              <option value="slow">slow</option>
+            </select>
+          </label>
+          <label>
+            Tokeny
+            <input id="maxTokens" type="number" min="32" max="8192" step="32" value="1024">
+          </label>
+        </div>
+
+        <div class="grid">
+          <label>
+            JPEG kvalita
+            <input id="jpegQuality" type="number" min="0.45" max="0.95" step="0.05" value="0.85">
+          </label>
+          <label>
+            Teplota
+            <input id="temperature" type="number" min="0" max="2" step="0.1" value="0.2">
+          </label>
+        </div>
+
+        <div class="sessionBox">
+          <label>
+            Session
+            <input id="sessionId" type="text" maxlength="64" value="locate-test">
+          </label>
+          <label class="toggle">
+            <input id="publishSession" type="checkbox" checked>
+            Publikovat framy
+          </label>
+          <button id="watchButton" type="button">Sledovat session</button>
+        </div>
+
+        <div class="actions">
+          <button id="cameraButton" type="button">Spustit kameru</button>
+          <button id="predictButton" type="button" disabled>Vyhodnotit snimek</button>
+          <button id="autoButton" class="wide" type="button" disabled>Spustit auto inference</button>
+        </div>
+
+        <label class="toggle">
+          <input id="mirror" type="checkbox" checked>
+          Zrcadlit nahled
+        </label>
+
+        <div class="result">
+          <div class="resultHead">
+            <strong>Vystup</strong>
+            <span id="meta"></span>
+          </div>
+          <pre id="answer"></pre>
+        </div>
+      </aside>
+    </main>
+
+    <canvas id="capture"></canvas>
+    <script src="app.js"></script>
+  </body>
+</html>

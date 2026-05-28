@@ -1,0 +1,12 @@
+accelerate
+decord==0.6.0
+fastapi
+huggingface-hub
+lmdb==1.7.5
+numpy==1.25.0
+opencv-python-headless==4.11.0.86
+peft
+Pillow==11.1.0
+python-multipart
+transformers==4.57.1
+uvicorn[standard]
